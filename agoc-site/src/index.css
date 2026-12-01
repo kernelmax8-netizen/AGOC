@@ -1,16 +1,44 @@
 :root {
-  /* Brand palette (from the AGOC business card) */
-  --brand-navy: #2b3590;
+  /* Brand palette: navy, red, white, with restrained gold highlights */
+  --brand-navy: #1f2a75;
+  --brand-navy-deep: #131a4a;
+  --brand-navy-soft: #eef1fa;
   --brand-red: #a4262f;
+  --brand-red-dark: #861d25;
+  --brand-red-soft: #fdf0f1;
+  --brand-gold: #b88c2e;
+  --brand-gold-light: #e7cfa0;
+  --brand-gold-soft: #fbf6eb;
 
-  /* Blackletter display face for the wordmark and headings */
+  --ink: #182042;
+  --ink-body: #343c5c;
+  --ink-muted: #5c6482;
+  --surface: #ffffff;
+  --surface-alt: #f7f8fc;
+  --border: #e3e7f2;
+  --border-strong: #cdd4e6;
+
+  --shadow-sm: 0 4px 16px rgba(20, 30, 80, 0.06);
+  --shadow-md: 0 12px 32px rgba(20, 30, 80, 0.09);
+  --shadow-lg: 0 20px 48px rgba(20, 30, 80, 0.13);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Blackletter display face for the wordmark and primary headings */
   --font-display: 'Grenze Gotisch', 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -21,10 +49,11 @@ body,
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: #1c2340;
-  background: #fbfbff;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--surface-alt);
   -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
 }
 
 a {
@@ -36,6 +65,8 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
 p {
   margin: 0;
 }
@@ -45,6 +76,13 @@ h2 {
   font-family: var(--font-display);
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
+}
+
+img {
+  max-width: 100%;
 }

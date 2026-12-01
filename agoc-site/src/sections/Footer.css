@@ -1,301 +1,179 @@
 .footer {
   position: relative;
   width: 100%;
-  margin-top: calc(-6 * var(--u));
-  height: calc(112 * var(--u));
-  min-height: 150px;
-  color: #fff;
-}
-.footer-wave {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.footer-inner {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: calc(984 * var(--u));
-  height: 100%;
-  transform: translateX(-50%);
+  margin-top: 64px;
+  background: linear-gradient(135deg, #131a4a 0%, #1f2a75 62%, #242e78 100%);
+  color: #f4f6fc;
 }
 
-/* positions are measured from the 1024px design, offset by the 20px side margin */
-.f-brand {
-  position: absolute;
-  left: calc(30 * var(--u));
-  top: calc(32 * var(--u));
+.footer-accent-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-gold) 50%, var(--brand-red) 100%);
 }
+
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr 1.15fr 0.95fr 1.35fr;
+  gap: 32px;
+}
+
 .f-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: calc(6 * var(--u));
+  gap: 12px;
 }
 .f-logo img {
-  width: calc(26 * var(--u));
-  min-width: 30px;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  width: 46px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 .f-logo span {
   display: flex;
   flex-direction: column;
-  line-height: 1;
+  line-height: 1.05;
 }
 .f-logo b {
   font-family: var(--font-display);
+  font-size: 24px;
   font-weight: 600;
-  font-size: max(17px, calc(var(--u) * 13));
-  letter-spacing: 0.3px;
+  color: #ffffff;
 }
 .f-logo small {
   margin-top: 3px;
   font-family: var(--font-display);
-  font-size: max(10px, calc(var(--u) * 7));
-  letter-spacing: 0.4px;
-}
-.f-brand p {
-  margin-top: calc(10 * var(--u));
-  font-size: max(9.5px, calc(var(--u) * 5.8));
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.95);
-}
-.f-social {
-  display: flex;
-  gap: calc(8 * var(--u));
-  margin-top: calc(14 * var(--u));
-}
-.f-social a {
-  display: grid;
-  place-items: center;
-  width: calc(12 * var(--u));
-  height: calc(12 * var(--u));
-  min-width: 20px;
-  min-height: 20px;
-  border-radius: 50%;
-  background: #fff;
-  color: #5a4de0;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1;
+  font-size: 12.5px;
+  color: var(--brand-gold-light);
 }
 
-.f-col {
-  position: absolute;
-  top: calc(26 * var(--u));
-}
-.f-col h6 {
-  margin: 0 0 calc(7 * var(--u));
-  font-size: max(9px, calc(var(--u) * 5.8));
+.f-slogan {
+  margin-top: 16px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.4px;
-  color: #ffd98a;
+  letter-spacing: 0.3px;
+  color: var(--brand-gold-light);
 }
-.f-col a {
+
+.f-desc {
+  margin-top: 10px;
+  font-size: 13.2px;
+  line-height: 1.65;
+  color: rgba(244, 246, 252, 0.82);
+  max-width: 280px;
+}
+
+.f-col h6 {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--brand-gold-light);
+}
+
+.f-col > a {
   display: block;
-  margin-bottom: calc(5.5 * var(--u));
-  font-size: max(9.5px, calc(var(--u) * 5.6));
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 9px;
+  font-size: 13.2px;
+  color: rgba(244, 246, 252, 0.86);
+  transition: color 0.15s ease;
 }
-.f-company { left: calc(301 * var(--u)); }
-.f-biz { left: calc(395 * var(--u)); }
-.f-inv { left: calc(476 * var(--u)); }
-.f-careers { left: calc(571 * var(--u)); }
-.f-news { left: calc(690 * var(--u)); width: calc(125 * var(--u)); }
-.f-touch { left: calc(850 * var(--u)); }
-
-.f-news p {
-  font-size: max(9.5px, calc(var(--u) * 5.4));
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.95);
-}
-.f-news form {
-  display: flex;
-  margin-top: calc(9 * var(--u));
-  width: calc(125 * var(--u));
-  min-width: 140px;
-  height: calc(17 * var(--u));
-  min-height: 24px;
-}
-.f-news input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  padding: 0 calc(7 * var(--u));
-  border-radius: 3px 0 0 3px;
-  font-size: max(9px, calc(var(--u) * 5));
-  font-family: inherit;
-  outline: none;
-  color: #333;
-}
-.f-news button {
-  display: grid;
-  place-items: center;
-  width: calc(19 * var(--u));
-  min-width: 26px;
-  border: 0;
-  border-radius: 0 3px 3px 0;
-  color: #fff;
-  cursor: pointer;
-  background: linear-gradient(90deg, #f0267a, #ff7a3d);
+.f-col > a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.f-touch div {
+.f-touch-row {
   display: flex;
   align-items: flex-start;
-  gap: calc(6 * var(--u));
-  margin-bottom: calc(8 * var(--u));
-  font-size: max(9.5px, calc(var(--u) * 5.6));
-  white-space: nowrap;
+  gap: 10px;
+  margin-bottom: 11px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(244, 246, 252, 0.9);
 }
-.f-touch span {
+
+.f-touch-row span:first-child {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: calc(11 * var(--u));
-  height: calc(11 * var(--u));
-  min-width: 16px;
-  min-height: 16px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
-}
-.f-touch em {
-  font-style: normal;
-  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--brand-gold-light);
+  margin-top: 1px;
 }
 
-.f-copy,
-.f-legal {
-  position: absolute;
-  bottom: calc(5 * var(--u));
-  margin: 0;
-  font-size: max(9px, calc(var(--u) * 5));
-  color: rgba(255, 255, 255, 0.95);
+.f-touch-row a {
+  color: rgba(244, 246, 252, 0.92);
+  word-break: break-word;
 }
-.f-copy {
-  left: calc(402 * var(--u));
+.f-touch-row a:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
+
+.f-touch-row em {
+  font-style: normal;
+}
+
+.footer-bottom {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 24px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: rgba(244, 246, 252, 0.76);
+}
+
 .f-legal {
-  left: calc(739 * var(--u));
   display: flex;
   align-items: center;
-  gap: calc(10 * var(--u));
+  gap: 14px;
 }
-.f-legal i {
+
+.f-legal a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.f-sep {
   width: 1px;
-  height: calc(7 * var(--u));
-  background: rgba(255, 255, 255, 0.7);
+  height: 12px;
+  background: rgba(255, 255, 255, 0.35);
 }
 
-@media (max-width: 960px) {
-  .footer {
-    height: auto;
-    padding: 50px 20px 20px;
-    background: linear-gradient(90deg, #4a4be4, #c23fb4 45%, #ff7f50 80%, #2c7ef5);
-    margin-top: 20px;
-  }
-  .footer-wave {
-    display: none;
-  }
+@media (max-width: 1080px) {
   .footer-inner {
-    position: static;
-    width: auto;
-    transform: none;
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
   }
-  .f-brand,
-  .f-col,
-  .f-copy,
-  .f-legal {
-    position: static;
-  }
-  .f-brand,
-  .f-copy,
-  .f-legal {
+  .f-brand {
     grid-column: 1 / -1;
-  }
-
-  /* readable type + touch-friendly sizes once the footer stacks */
-  .f-logo img {
-    width: 44px;
-  }
-  .f-logo b {
-    font-size: 26px;
-  }
-  .f-logo small {
-    font-size: 14px;
-  }
-  .f-brand p,
-  .f-news p,
-  .f-col a,
-  .f-touch div {
-    font-size: 14px;
-  }
-  .f-col h6 {
-    font-size: 12.5px;
-    margin-bottom: 10px;
-  }
-  .f-col a {
-    margin-bottom: 9px;
-    white-space: normal;
-  }
-  .f-col,
-  .f-news {
-    width: auto;
-  }
-  .f-social {
-    gap: 12px;
-    margin-top: 16px;
-  }
-  .f-social a {
-    width: 34px;
-    height: 34px;
-    font-size: 12px;
-  }
-  .f-news form {
-    width: 100%;
-    max-width: 320px;
-    height: 42px;
-    margin-top: 12px;
-  }
-  .f-news input {
-    font-size: 14px;
-    padding: 0 12px;
-  }
-  .f-news button {
-    width: 44px;
-  }
-  .f-touch div {
-    gap: 10px;
-    margin-bottom: 12px;
-    white-space: normal;
-  }
-  .f-touch span {
-    width: 22px;
-    height: 22px;
-  }
-  .f-copy,
-  .f-legal {
-    font-size: 12.5px;
-  }
-  .f-legal {
-    gap: 14px;
-  }
-  .f-legal i {
-    height: 12px;
   }
 }
 
-@media (max-width: 480px) {
-  .footer {
-    padding: 40px 16px 20px;
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    padding: 40px 18px 28px;
+    gap: 28px;
   }
-  .f-news,
-  .f-touch {
-    grid-column: 1 / -1;
+  .footer-bottom {
+    padding: 16px 18px 24px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
