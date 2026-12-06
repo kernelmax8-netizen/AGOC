@@ -1,5 +1,6 @@
 import { ArrowRight, Award, Compass, Eye, Globe, Lightbulb, ShieldCheck, Target, TrendingUp } from 'lucide-react'
 import missionImg from '../assets/img/mission.jpg'
+import Reveal from '../components/Reveal.jsx'
 import {
   ABOUT,
   COMPANY,
@@ -30,7 +31,7 @@ export default function AboutPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="container split-grid">
           <div className="split-copy">
             <span className="eyebrow">COMPANY BACKGROUND</span>
@@ -61,13 +62,13 @@ export default function AboutPage({ onNavigate }) {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="section section-tinted">
+      <Reveal as="section" className="section section-tinted">
         <div className="container">
           <span className="eyebrow">GUIDING PRINCIPLES</span>
           <h2 className="section-title">What Guides Our Organization</h2>
-          <div className="principles-cards-grid">
+          <div className="principles-cards-grid reveal-stagger">
             {GUIDING_PRINCIPLES.map((p, idx) => (
               <div key={p.title} className="info-card">
                 <span className="info-card-icon">{PRINCIPLE_ICONS[idx]}</span>
@@ -77,9 +78,9 @@ export default function AboutPage({ onNavigate }) {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="container">
           <span className="eyebrow">MISSION, VISION &amp; VALUES</span>
           <h2 className="section-title">Our Purpose &amp; Foundation</h2>
@@ -113,7 +114,7 @@ export default function AboutPage({ onNavigate }) {
               </div>
             </div>
 
-            <div className="values-grid">
+            <div className="values-grid reveal-stagger">
               {MISSION_VISION_VALUES.values.map((v) => (
                 <div key={v.name} className="value-tile">
                   <h4>{v.name}</h4>
@@ -123,7 +124,7 @@ export default function AboutPage({ onNavigate }) {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
     </div>
   )
 }

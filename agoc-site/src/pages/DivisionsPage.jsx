@@ -1,6 +1,9 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Info } from 'lucide-react'
 import { DIVISIONS, DIVISIONS_NOTE } from '../data/siteContent.js'
+import { DIVISION_IMAGES } from '../data/media.js'
 import { DivisionIcon } from '../components/DivisionIcon.jsx'
+import PhotoCard from '../components/PhotoCard.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 export default function DivisionsPage({ slug, onNavigate }) {
   const go = (e, path) => {
@@ -59,8 +62,18 @@ export default function DivisionsPage({ slug, onNavigate }) {
           </div>
         </section>
 
-        <section className="section">
-          <div className="container detail-layout">
+        <Reveal as="section" className="section">
+          <div className="container">
+            <figure className="division-banner">
+              <img
+                src={DIVISION_IMAGES[division.slug].src}
+                alt={DIVISION_IMAGES[division.slug].alt}
+                width={1200}
+                height={675}
+                decoding="async"
+              />
+            </figure>
+            <div className="detail-layout">
             <div className="detail-main">
               <div className="notice-banner">
                 <Info size={18} />
@@ -134,8 +147,9 @@ export default function DivisionsPage({ slug, onNavigate }) {
                 </div>
               </div>
             </aside>
+            </div>
           </div>
-        </section>
+        </Reveal>
       </div>
     )
   }
@@ -153,47 +167,36 @@ export default function DivisionsPage({ slug, onNavigate }) {
         </div>
       </section>
 
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="container">
           <div className="notice-banner">
             <Info size={18} />
             <p>{DIVISIONS_NOTE}</p>
           </div>
 
-          <div className="divisions-grid divisions-grid-large">
-            {DIVISIONS.map((div) => (
-              <article key={div.slug} className="division-card">
-                <div className="division-card-top">
-                  <span className="division-icon">
-                    <DivisionIcon slug={div.slug} size={22} />
-                  </span>
-                  <span
-                    className={`status-badge ${
-                      div.slug === 'research-development' ? 'flagship' : 'future'
-                    }`}
-                  >
-                    {div.status}
-                  </span>
-                </div>
-                <h3>{div.title}</h3>
-                <p>{div.summary}</p>
-                <ul className="mini-bullets">
-                  {div.focusPoints.map((fp) => (
-                    <li key={fp}>{fp}</li>
-                  ))}
-                </ul>
-                <a
-                  href={`#/divisions/${div.slug}`}
-                  className="text-link"
-                  onClick={(e) => go(e, `/divisions/${div.slug}`)}
-                >
-                  View Division Page <ArrowRight size={14} />
-                </a>
-              </article>
-            ))}
+          <div className="divisions-grid divisions-grid-large reveal-stagger">
+            {DIVISIONS.map((div) => {
+              const photo = DIVISION_IMAGES[div.slug]
+              return (
+                <PhotoCard
+                  key={div.slug}
+                  image={photo.src}
+                  alt={photo.alt}
+                  title={div.title}
+                  summary={div.summary}
+                  href={`/divisions/${div.slug}`}
+                  onNavigate={onNavigate}
+                  icon={<DivisionIcon slug={div.slug} size={18} />}
+                  badge={div.status}
+                  badgeTone={div.slug === 'research-development' ? 'flagship' : 'future'}
+                  points={div.focusPoints}
+                  linkLabel="View Division Page"
+                />
+              )
+            })}
           </div>
         </div>
-      </section>
+      </Reveal>
     </div>
   )
 }

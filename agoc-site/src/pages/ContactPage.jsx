@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CheckCircle2, Globe, Mail, MapPin, Phone, Printer, Send, ShieldCheck } from 'lucide-react'
 import { COMPANY } from '../data/siteContent.js'
 
@@ -10,16 +10,46 @@ const INQUIRY_TYPES = [
   'Leadership / Media',
 ]
 
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  organization: '',
+  inquiryType: INQUIRY_TYPES[0],
+  message: '',
+  consent: false,
+  _honey: '',
+}
+
+function inquiryWasSent() {
+  const search = new URLSearchParams(window.location.search)
+  if (search.get('inquiry') === 'sent') return true
+  const hashQuery = window.location.hash.split('?')[1] || ''
+  return new URLSearchParams(hashQuery).get('inquiry') === 'sent'
+}
+
+function inquiryMailto(form) {
+  const subject = `Website inquiry: ${form.inquiryType}`
+  const body = [
+    `Name: ${form.name.trim()}`,
+    `Email: ${form.email.trim()}`,
+    `Organization: ${form.organization.trim() || 'Not provided'}`,
+    `Topic: ${form.inquiryType}`,
+    '',
+    form.message.trim(),
+  ].join('\n')
+
+  return `${COMPANY.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
 export default function ContactPage({ onNavigate }) {
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    organization: '',
-    inquiryType: INQUIRY_TYPES[0],
-    message: '',
-    consent: false,
-  })
-  const [submitted, setSubmitted] = useState(false)
+  const [form, setForm] = useState(EMPTY_FORM)
+  const [status, setStatus] = useState(() => (inquiryWasSent() ? 'sent' : 'idle'))
+  const nextUrl = `${window.location.origin}${window.location.pathname}?inquiry=sent#/contact`
+
+  useEffect(() => {
+    if (!inquiryWasSent()) return
+    window.history.replaceState(null, '', `${window.location.pathname}#/contact`)
+  }, [])
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -27,11 +57,10 @@ export default function ContactPage({ onNavigate }) {
   }
 
   const handleSubmit = (e) => {
-    e.preventDefault()
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim() || !form.consent) {
-      return
+    if (form._honey) {
+      e.preventDefault()
+      setStatus('sent')
     }
-    setSubmitted(true)
   }
 
   const go = (e, path) => {
@@ -128,36 +157,33 @@ export default function ContactPage({ onNavigate }) {
             <span className="eyebrow">INQUIRY FORM</span>
             <h2>Send Us a Message</h2>
 
-            {submitted ? (
+            {status === 'sent' ? (
               <div className="form-success" role="status">
                 <CheckCircle2 size={36} />
-                <h3>Inquiry Recorded</h3>
+                <h3>Message Sent</h3>
                 <p>
-                  Thank you, <strong>{form.name}</strong>. Your message regarding{' '}
-                  <strong>{form.inquiryType}</strong> has been prepared. For immediate assistance,
-                  you may also email us directly at{' '}
-                  <a href={COMPANY.emailHref}>{COMPANY.email}</a>.
+                  Thank you{form.name ? `, ${form.name}` : ''}. Your message was sent to{' '}
+                  <a href={COMPANY.emailHref}>{COMPANY.email}</a>. We will reply to the email
+                  address you provided.
                 </p>
                 <button
                   type="button"
                   className="btn btn-outline"
                   onClick={() => {
-                    setSubmitted(false)
-                    setForm({
-                      name: '',
-                      email: '',
-                      organization: '',
-                      inquiryType: INQUIRY_TYPES[0],
-                      message: '',
-                      consent: false,
-                    })
+                    setStatus('idle')
+                    setForm(EMPTY_FORM)
                   }}
                 >
                   Send Another Inquiry
                 </button>
               </div>
             ) : (
-              <form className="inquiry-form" onSubmit={handleSubmit}>
+              <form
+                className="inquiry-form"
+                action={`https://formsubmit.co/${COMPANY.formSubmitKey}`}
+                method="POST"
+                onSubmit={handleSubmit}
+              >
                 <div className="form-row">
                   <label>
                     <span>Full Name *</span>
@@ -221,7 +247,7 @@ export default function ContactPage({ onNavigate }) {
                 <div className="data-notice">
                   <ShieldCheck size={18} />
                   <div>
-                    <strong>Data Handling Notice:</strong> Information submitted through this form is
+                    <strong>Data Handling Notice:</strong> Your message is emailed to our office and
                     used solely to review and respond to your inquiry. We do not sell personal
                     information. Please review our{' '}
                     <a href="#/privacy" onClick={(e) => go(e, '/privacy')}>
@@ -245,9 +271,32 @@ export default function ContactPage({ onNavigate }) {
                   </span>
                 </label>
 
+                <div className="form-honey" aria-hidden="true">
+                  <label>
+                    Leave this field empty
+                    <input
+                      type="text"
+                      name="_honey"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form._honey}
+                      onChange={handleChange}
+                    />
+                  </label>
+                </div>
+
+                <input type="hidden" name="_subject" value={`Website inquiry: ${form.inquiryType}`} />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_replyto" value={form.email.trim()} />
+                <input type="hidden" name="_next" value={nextUrl} />
+
                 <button type="submit" className="btn btn-navy">
                   <Send size={15} /> Submit Inquiry
                 </button>
+                <a className="form-direct" href={inquiryMailto(form)}>
+                  Email this inquiry directly
+                </a>
               </form>
             )}
           </div>

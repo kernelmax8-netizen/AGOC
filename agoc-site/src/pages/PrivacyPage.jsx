@@ -44,10 +44,12 @@ export default function PrivacyPage({ onNavigate }) {
 
             <h3>3. Data Sharing &amp; Protection</h3>
             <p>
-              We do not sell or rent personal information to third parties. Access to inquiry
-              submissions is limited to authorized personnel handling your request. Please do not
-              submit sensitive personal, medical, or confidential financial information through the
-              general website contact form.
+              Contact-form messages are emailed to our office. A form-delivery service transmits
+              that message and does not use it for its own marketing. We do not sell or rent
+              personal information to third parties. Access to inquiry submissions is limited to
+              authorized personnel handling your request. Please do not submit sensitive personal,
+              medical, or confidential financial information through the general website contact
+              form.
             </p>
 
             <h3>4. Contact &amp; Data Requests</h3>

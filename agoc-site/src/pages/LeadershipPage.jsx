@@ -1,5 +1,6 @@
 import { ArrowRight, GraduationCap, Info, UserCheck, Users } from 'lucide-react'
 import { LEADERSHIP } from '../data/siteContent.js'
+import Reveal from '../components/Reveal.jsx'
 
 export default function LeadershipPage({ onNavigate }) {
   const go = (e, path) => {
@@ -17,7 +18,7 @@ export default function LeadershipPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="container">
           <article className="leader-profile-card">
             <div className="leader-profile-aside">
@@ -68,9 +69,9 @@ export default function LeadershipPage({ onNavigate }) {
             </div>
           </article>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="section section-tinted">
+      <Reveal as="section" className="section section-tinted">
         <div className="container">
           <div className="advisers-card">
             <span className="mv-icon navy">
@@ -83,7 +84,7 @@ export default function LeadershipPage({ onNavigate }) {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
     </div>
   )
 }

@@ -27,7 +27,13 @@ import {
   NEWS_INSIGHTS,
   RESEARCH,
 } from '../data/siteContent.js'
-import { DivisionIcon, ResearchIcon } from '../components/DivisionIcon.jsx'
+import { DivisionIcon } from '../components/DivisionIcon.jsx'
+import DivisionExplorer from '../components/DivisionExplorer.jsx'
+import Marquee from '../components/Marquee.jsx'
+import PhotoCard from '../components/PhotoCard.jsx'
+import ResearchSpotlight from '../components/ResearchSpotlight.jsx'
+import Reveal from '../components/Reveal.jsx'
+import { DIVISION_IMAGES } from '../data/media.js'
 
 const PRINCIPLE_ICONS = [
   <Lightbulb key="i" size={20} strokeWidth={1.8} />,
@@ -103,10 +109,12 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
+      <Marquee />
+
       {/* Guiding Principles Strip */}
-      <section className="principles-strip" aria-label="Guiding Principles">
+      <Reveal as="section" className="principles-strip" aria-label="Guiding Principles">
         <div className="container">
-          <div className="principles-grid">
+          <div className="principles-grid reveal-stagger">
             {GUIDING_PRINCIPLES.map((p, idx) => (
               <div key={p.title} className="principle-item">
                 <span className="principle-icon">{PRINCIPLE_ICONS[idx]}</span>
@@ -118,10 +126,10 @@ export default function HomePage({ onNavigate }) {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 2. About Us Preview */}
-      <section className="section about-home">
+      <Reveal as="section" className="section about-home">
         <div className="container split-grid">
           <div className="split-copy">
             <span className="eyebrow">{ABOUT.eyebrow}</span>
@@ -173,10 +181,10 @@ export default function HomePage({ onNavigate }) {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 3. Flagship Research & Innovation Highlight */}
-      <section className="section research-flagship">
+      <Reveal as="section" className="section research-flagship">
         <div className="container">
           <div className="section-head-row">
             <div>
@@ -189,22 +197,12 @@ export default function HomePage({ onNavigate }) {
             </a>
           </div>
 
-          <div className="research-preview-grid">
-            {RESEARCH.focusAreas.map((area, idx) => (
-              <div key={area.title} className="research-dark-card">
-                <span className="research-dark-icon">
-                  <ResearchIcon index={idx} size={19} />
-                </span>
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-              </div>
-            ))}
-          </div>
+          <ResearchSpotlight areas={RESEARCH.focusAreas} onNavigate={onNavigate} />
         </div>
-      </section>
+      </Reveal>
 
       {/* 4. Our Seven Core Divisions */}
-      <section className="section divisions-home">
+      <Reveal as="section" className="section divisions-home">
         <div className="container">
           <div className="section-head-row">
             <div>
@@ -217,38 +215,30 @@ export default function HomePage({ onNavigate }) {
             </a>
           </div>
 
-          <div className="divisions-grid">
-            {DIVISIONS.map((div) => (
-              <article key={div.slug} className="division-card">
-                <div className="division-card-top">
-                  <span className="division-icon">
-                    <DivisionIcon slug={div.slug} size={20} />
-                  </span>
-                  <span
-                    className={`status-badge ${
-                      div.slug === 'research-development' ? 'flagship' : 'future'
-                    }`}
-                  >
-                    {div.status}
-                  </span>
-                </div>
-                <h3>{div.title}</h3>
-                <p>{div.summary}</p>
-                <a
-                  href={`#/divisions/${div.slug}`}
-                  className="text-link"
-                  onClick={(e) => go(e, `/divisions/${div.slug}`)}
-                >
-                  Explore Division <ArrowRight size={14} />
-                </a>
-              </article>
-            ))}
+          <DivisionExplorer onNavigate={onNavigate} />
+
+          <div className="division-strip reveal-stagger">
+            {DIVISIONS.map((div) => {
+              const photo = DIVISION_IMAGES[div.slug]
+              return (
+                <PhotoCard
+                  key={div.slug}
+                  image={photo.src}
+                  alt={photo.alt}
+                  title={div.shortTitle}
+                  href={`/divisions/${div.slug}`}
+                  onNavigate={onNavigate}
+                  icon={<DivisionIcon slug={div.slug} size={16} />}
+                  compact
+                />
+              )
+            })}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 5. Leadership Spotlight */}
-      <section className="section leadership-home">
+      <Reveal as="section" className="section leadership-home">
         <div className="container">
           <div className="leader-banner">
             <div className="leader-banner-left">
@@ -285,10 +275,10 @@ export default function HomePage({ onNavigate }) {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 6. News & Insights + Careers & Collaborations Preview */}
-      <section className="section updates-home">
+      <Reveal as="section" className="section updates-home">
         <div className="container two-col-cards">
           <div className="panel-card">
             <div className="panel-head">
@@ -338,10 +328,10 @@ export default function HomePage({ onNavigate }) {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 7. Contact Callout */}
-      <section className="section cta-strip">
+      <Reveal as="section" className="section cta-strip">
         <div className="container">
           <div className="cta-box">
             <div>
@@ -361,7 +351,7 @@ export default function HomePage({ onNavigate }) {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
     </div>
   )
 }

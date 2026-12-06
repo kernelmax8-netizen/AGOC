@@ -1,0 +1,30 @@
+# American Group of Companies, Inc.
+
+> Building Today. Investing Tomorrow. A multidisciplinary organization in Chicago advancing research, innovation, technology, and sustainable business growth.
+
+American Group of Companies, Inc. is based at 3525 W Peterson Ave, Suite T-19, Chicago, IL 60659, USA. Phone: +1 (773) 858-2279. Fax: +1 (224) 496-5575. Email: info@americangroupofcompanies.com. Website: https://www.americangroupofcompanies.com/
+
+The public site is a client-rendered application. Crawlers that do not run JavaScript should read https://www.americangroupofcompanies.com/llms-full.txt for the full prose. Page links below use hash routes on that same document.
+
+## Pages
+
+- [Home](https://www.americangroupofcompanies.com/#/): Corporate introduction, highlights, vision, and primary calls to action.
+- [About Us](https://www.americangroupofcompanies.com/#/about): Company background, mission, vision, and values.
+- [Our Divisions](https://www.americangroupofcompanies.com/#/divisions): Seven proposed business and research areas.
+- [Research & Development](https://www.americangroupofcompanies.com/#/divisions/research-development): Proposed flagship focus on AI, cybersecurity, data science, and applied research.
+- [Construction & Infrastructure](https://www.americangroupofcompanies.com/#/divisions/construction-infrastructure): Future initiative for construction innovation, infrastructure, and engineering.
+- [Finance & Investment](https://www.americangroupofcompanies.com/#/divisions/finance-investment): Future initiative for financial analysis, investment research, and financial technology.
+- [Healthcare & Life Sciences](https://www.americangroupofcompanies.com/#/divisions/healthcare-life-sciences): Future initiative for healthcare technology, medical data analytics, and digital health.
+- [E-Commerce & Digital Business](https://www.americangroupofcompanies.com/#/divisions/ecommerce-digital-business): Future initiative for digital commerce, automation, and technology-enabled retail.
+- [Economics & Development](https://www.americangroupofcompanies.com/#/divisions/economics-development): Future initiative for economic research, market intelligence, and sustainable growth.
+- [Software & Technology](https://www.americangroupofcompanies.com/#/divisions/software-technology): Future initiative for software engineering, cloud computing, and digital transformation.
+- [Research & Innovation](https://www.americangroupofcompanies.com/#/research): Proposed research focus areas, publications notice, and research vision.
+- [Leadership](https://www.americangroupofcompanies.com/#/leadership): Founder and president, Imran Ali Mohammed. Executives and advisers to be announced.
+- [News & Insights](https://www.americangroupofcompanies.com/#/news): Company updates, research articles, and events.
+- [Careers & Collaborations](https://www.americangroupofcompanies.com/#/careers): Employment, internships, and research partnership inquiries.
+- [Contact Us](https://www.americangroupofcompanies.com/#/contact): Office information, phone, email, and inquiry form.
+- [Privacy Policy](https://www.americangroupofcompanies.com/#/privacy): How the company handles information submitted through the website and contact channels.
+
+## Optional
+
+- [Full site text](https://www.americangroupofcompanies.com/llms-full.txt): Mission, vision, values, divisions, and research areas in plain text.

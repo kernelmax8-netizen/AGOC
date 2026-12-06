@@ -1,6 +1,9 @@
 import { ArrowRight, BookOpenCheck, Compass, Info } from 'lucide-react'
 import { RESEARCH } from '../data/siteContent.js'
+import { RESEARCH_IMAGES } from '../data/media.js'
 import { ResearchIcon } from '../components/DivisionIcon.jsx'
+import PhotoCard from '../components/PhotoCard.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 export default function ResearchPage({ onNavigate }) {
   const go = (e, path) => {
@@ -18,7 +21,7 @@ export default function ResearchPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="container">
           <span className="eyebrow">RESEARCH AGENDA</span>
           <h2 className="section-title">{RESEARCH.focusAreasTitle}</h2>
@@ -27,21 +30,25 @@ export default function ResearchPage({ onNavigate }) {
             scientific inquiry with practical, real-world engineering.
           </p>
 
-          <div className="research-grid">
-            {RESEARCH.focusAreas.map((area, idx) => (
-              <article key={area.title} className="research-card">
-                <span className="research-card-icon">
-                  <ResearchIcon index={idx} size={22} />
-                </span>
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-              </article>
-            ))}
+          <div className="research-grid reveal-stagger">
+            {RESEARCH.focusAreas.map((area, idx) => {
+              const photo = RESEARCH_IMAGES[area.title]
+              return (
+                <PhotoCard
+                  key={area.title}
+                  image={photo.src}
+                  alt={photo.alt}
+                  title={area.title}
+                  summary={area.description}
+                  icon={<ResearchIcon index={idx} size={18} />}
+                />
+              )
+            })}
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="section section-tinted">
+      <Reveal as="section" className="section section-tinted">
         <div className="container two-col-cards">
           <article className="panel-card accent-top-navy">
             <span className="eyebrow">
@@ -68,7 +75,7 @@ export default function ResearchPage({ onNavigate }) {
             </div>
           </article>
         </div>
-      </section>
+      </Reveal>
     </div>
   )
 }

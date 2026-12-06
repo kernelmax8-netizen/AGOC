@@ -12,6 +12,7 @@ export const COMPANY = {
   fax: '+1 (224) 496-5575',
   email: 'info@americangroupofcompanies.com',
   emailHref: 'mailto:info@americangroupofcompanies.com',
+  formSubmitKey: 'e69cf63880790765150365accf04f5b1',
   website: 'www.americangroupofcompanies.com',
   websiteHref: 'https://www.americangroupofcompanies.com',
 }
