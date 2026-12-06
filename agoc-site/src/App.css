@@ -1795,10 +1795,24 @@ main {
   max-width: 460px;
 }
 
-.form-success a {
+.form-success a:not(.btn) {
   color: var(--brand-red);
   font-weight: 600;
   text-decoration: underline;
+}
+
+.form-success-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-mail-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
 .form-honey {
@@ -1822,16 +1836,10 @@ main {
   margin: 0 0 8px;
 }
 
-.form-error a,
-.form-direct {
+.form-error a {
   color: var(--brand-navy);
   font-weight: 600;
   text-decoration: underline;
-}
-
-.form-direct {
-  justify-self: start;
-  font-size: 13.5px;
 }
 
 .inquiry-form .btn:disabled {

@@ -104,15 +104,6 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState(getPathFromHash)
 
   useEffect(() => {
-    const sent = new URLSearchParams(window.location.search).get('inquiry') === 'sent'
-    const hashQuery = window.location.hash.split('?')[1] || ''
-    const sentInHash = new URLSearchParams(hashQuery).get('inquiry') === 'sent'
-    if ((sent || sentInHash) && getPathFromHash() !== '/contact') {
-      window.location.hash = '#/contact'
-    }
-  }, [])
-
-  useEffect(() => {
     const onHashChange = () => {
       setCurrentPath(getPathFromHash())
       window.scrollTo({ top: 0, behavior: 'smooth' })

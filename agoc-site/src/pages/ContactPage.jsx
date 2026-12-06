@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { CheckCircle2, Globe, Mail, MapPin, Phone, Printer, Send, ShieldCheck } from 'lucide-react'
 import { COMPANY } from '../data/siteContent.js'
 
@@ -20,13 +20,6 @@ const EMPTY_FORM = {
   _honey: '',
 }
 
-function inquiryWasSent() {
-  const search = new URLSearchParams(window.location.search)
-  if (search.get('inquiry') === 'sent') return true
-  const hashQuery = window.location.hash.split('?')[1] || ''
-  return new URLSearchParams(hashQuery).get('inquiry') === 'sent'
-}
-
 function inquiryMailto(form) {
   const subject = `Website inquiry: ${form.inquiryType}`
   const body = [
@@ -36,6 +29,8 @@ function inquiryMailto(form) {
     `Topic: ${form.inquiryType}`,
     '',
     form.message.trim(),
+    '',
+    'Please send this message from the email address above so we can reply.',
   ].join('\n')
 
   return `${COMPANY.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -43,13 +38,8 @@ function inquiryMailto(form) {
 
 export default function ContactPage({ onNavigate }) {
   const [form, setForm] = useState(EMPTY_FORM)
-  const [status, setStatus] = useState(() => (inquiryWasSent() ? 'sent' : 'idle'))
-  const nextUrl = `${window.location.origin}${window.location.pathname}?inquiry=sent#/contact`
-
-  useEffect(() => {
-    if (!inquiryWasSent()) return
-    window.history.replaceState(null, '', `${window.location.pathname}#/contact`)
-  }, [])
+  const [status, setStatus] = useState('idle')
+  const draftHref = inquiryMailto(form)
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -57,10 +47,10 @@ export default function ContactPage({ onNavigate }) {
   }
 
   const handleSubmit = (e) => {
-    if (form._honey) {
-      e.preventDefault()
-      setStatus('sent')
-    }
+    e.preventDefault()
+    if (form._honey) return
+    window.location.href = inquiryMailto(form)
+    setStatus('drafted')
   }
 
   const go = (e, path) => {
@@ -157,33 +147,33 @@ export default function ContactPage({ onNavigate }) {
             <span className="eyebrow">INQUIRY FORM</span>
             <h2>Send Us a Message</h2>
 
-            {status === 'sent' ? (
+            {status === 'drafted' ? (
               <div className="form-success" role="status">
                 <CheckCircle2 size={36} />
-                <h3>Message Sent</h3>
+                <h3>Draft ready in your email app</h3>
                 <p>
-                  Thank you{form.name ? `, ${form.name}` : ''}. Your message was sent to{' '}
-                  <a href={COMPANY.emailHref}>{COMPANY.email}</a>. We will reply to the email
-                  address you provided.
+                  Thank you{form.name ? `, ${form.name}` : ''}. Gmail, Outlook, or your default mail
+                  app should open with this inquiry addressed to{' '}
+                  <a href={COMPANY.emailHref}>{COMPANY.email}</a>. Press Send there to deliver it.
                 </p>
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={() => {
-                    setStatus('idle')
-                    setForm(EMPTY_FORM)
-                  }}
-                >
-                  Send Another Inquiry
-                </button>
+                <div className="form-success-actions">
+                  <a className="btn btn-navy" href={draftHref}>
+                    <Mail size={15} /> Open the draft again
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    onClick={() => {
+                      setStatus('idle')
+                      setForm(EMPTY_FORM)
+                    }}
+                  >
+                    Write Another Inquiry
+                  </button>
+                </div>
               </div>
             ) : (
-              <form
-                className="inquiry-form"
-                action={`https://formsubmit.co/${COMPANY.formSubmitKey}`}
-                method="POST"
-                onSubmit={handleSubmit}
-              >
+              <form className="inquiry-form" onSubmit={handleSubmit}>
                 <div className="form-row">
                   <label>
                     <span>Full Name *</span>
@@ -247,9 +237,10 @@ export default function ContactPage({ onNavigate }) {
                 <div className="data-notice">
                   <ShieldCheck size={18} />
                   <div>
-                    <strong>Data Handling Notice:</strong> Your message is emailed to our office and
-                    used solely to review and respond to your inquiry. We do not sell personal
-                    information. Please review our{' '}
+                    <strong>Data Handling Notice:</strong> Submit opens a draft in your own email
+                    app, addressed to our office. You send it from there. We use it only to review
+                    and respond to your inquiry, and we do not sell personal information. Please
+                    review our{' '}
                     <a href="#/privacy" onClick={(e) => go(e, '/privacy')}>
                       Privacy Policy
                     </a>{' '}
@@ -285,18 +276,12 @@ export default function ContactPage({ onNavigate }) {
                   </label>
                 </div>
 
-                <input type="hidden" name="_subject" value={`Website inquiry: ${form.inquiryType}`} />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_replyto" value={form.email.trim()} />
-                <input type="hidden" name="_next" value={nextUrl} />
-
                 <button type="submit" className="btn btn-navy">
                   <Send size={15} /> Submit Inquiry
                 </button>
-                <a className="form-direct" href={inquiryMailto(form)}>
-                  Email this inquiry directly
-                </a>
+                <p className="form-mail-note">
+                  Opens Gmail, Outlook, or your default mail app with this message ready to send.
+                </p>
               </form>
             )}
           </div>

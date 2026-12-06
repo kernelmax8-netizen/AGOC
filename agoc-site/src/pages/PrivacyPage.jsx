@@ -44,12 +44,12 @@ export default function PrivacyPage({ onNavigate }) {
 
             <h3>3. Data Sharing &amp; Protection</h3>
             <p>
-              Contact-form messages are emailed to our office. A form-delivery service transmits
-              that message and does not use it for its own marketing. We do not sell or rent
-              personal information to third parties. Access to inquiry submissions is limited to
-              authorized personnel handling your request. Please do not submit sensitive personal,
-              medical, or confidential financial information through the general website contact
-              form.
+              The contact form opens a draft in your own email app, such as Gmail or Outlook,
+              addressed to our office. Your email provider delivers the message when you send it.
+              We do not sell or rent personal information to third parties. Access to inquiry
+              correspondence is limited to authorized personnel handling your request. Please do
+              not submit sensitive personal, medical, or confidential financial information through
+              the general website contact form.
             </p>
 
             <h3>4. Contact &amp; Data Requests</h3>
